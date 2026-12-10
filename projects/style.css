@@ -3,9 +3,33 @@
     src: url("../Montserrat-Bold.ttf") format("truetype");
 }
 
+:root {
+    --bg: #10ffbf;
+    --text: #071511;
+    --surface: #20ffcf;
+    --border: #071511;
+    --shadow: #00af6f;
+    --hover: #10ffbf;
+    --active: #00efaf;
+    --hover-shadow: #000000;
+}
+
+[data-theme="dark"] {
+    --bg: #202b32;
+    --text: #e8edf2;
+    --surface: #17252c;
+    --border: #31534f;
+    --shadow: #087c6b;
+    --hover: #293d43;
+    --active: #314b50;
+    --hover-shadow: #071511;
+}
+
 body {
-    background-color: #10ffbf;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: Mont, sans-serif;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 h1 {
@@ -13,29 +37,51 @@ h1 {
     margin: 30px 30px 30px 50px;
 }
 
+.btn, .card, #theme-toggle {
+    display: flex;
+    justify-content: center;
+    font-family: Mont, sans-serif;
+    font-size: 28px;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--shadow);
+    padding: 5px;
+    margin: 10px;
+    transition: all 0.2s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
 
-    .btn {
-        display: flex;
-        justify-content: center;
-        font-family: Mont, sans-serif;
-        font-size:28px;
-        border: 3px solid black;
-        border-radius: 14px;
-        box-shadow: 4px 4px 0 #00af6f;
-        padding: 5px 5px 5px 5px;
-        margin: 10px 10px 10px 10px;
-        transition: all 0.2s ease;
-    }
+.btn:hover, .card:hover, #theme-toggle:hover {
+    background-color: var(--hover);
+    box-shadow: 8px 8px 0 var(--hover-shadow);
+    margin: 6px 14px 14px 6px;
+    font-size: 29px;
+}
 
-    .btn:hover {
-        background-color: #00efaf;
-        box-shadow: 8px 8px 0 #000000;
-        margin: 6px 14px 14px 6px;
-        font-size: 29px;
-    }
+.btn:active, #theme-toggle:active {
+    background-color: var(--active);
+    box-shadow: 8px 8px 0 var(--hover-shadow);
+    margin: 6px 14px 14px 6px;
+}
 
-    .btn:active {
-        background-color: #00df9f;
-        box-shadow: 8px 8px 0 #000000;
-        margin: 6px 14px 14px 6px;
-    }
+#theme-toggle {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-size: 16px;
+    width: 96px;
+    height: 22px;
+}
+
+#theme-toggle:hover {
+    font-size: 16px;
+}
+
+.nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
